@@ -1,0 +1,1 @@
+Publish static files without Jekyll processing, including .well-known discovery metadata.

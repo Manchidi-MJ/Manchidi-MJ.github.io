@@ -171,6 +171,16 @@ test("browser runtime validates the generated network and discovery artifacts", 
   assert.ok(links.networks[NETWORK_NAME]);
 });
 
+test("static publishing preserves discovery files and applies the CSP fallback", async () => {
+  const folder = new URL("../", import.meta.url);
+  const html = await readFile(new URL("index.html", folder), "utf8");
+  const noJekyll = await readFile(new URL(".nojekyll", folder), "utf8");
+
+  assert.match(html, /http-equiv="Content-Security-Policy"/);
+  assert.match(html, /require-trusted-types-for 'script'/);
+  assert.ok(noJekyll.trim().length > 0);
+});
+
 test("runtime refuses checklist writes without confirmation and respects a decline", async () => {
   const store = new StudentResourceStore();
   const registry = new ActionRegistry();

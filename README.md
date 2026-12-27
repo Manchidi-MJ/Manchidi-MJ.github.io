@@ -63,7 +63,8 @@ numbers, financial details, or sensitive health information. The site does not
 provide legal, immigration, financial, medical, counselling, or emergency
 advice.
 
-Static-host deployment headers for CORS and CSP are in `_headers`. A deployment
-must serve the published network, manifest, links and action bridge over HTTPS
-and be checked in a real browser before the site is considered public or
-interoperable.
+Static-host deployment headers for CORS and CSP are in `_headers`. GitHub Pages
+also uses the CSP meta fallback in `index.html`; `.nojekyll` preserves hidden
+discovery files such as `.well-known`. A deployment must serve the published
+network, manifest, links and action bridge over HTTPS and be checked in a real
+browser before the site is considered public or interoperable.
