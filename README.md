@@ -68,3 +68,23 @@ also uses the CSP meta fallback in `index.html`; `.nojekyll` preserves hidden
 discovery files such as `.well-known`. A deployment must serve the published
 network, manifest, links and action bridge over HTTPS and be checked in a real
 browser before the site is considered public or interoperable.
+
+## Public deployment
+
+- Website: <https://manchidi-mj.github.io/>
+- Source repository: <https://github.com/Manchidi-MJ/Manchidi-MJ.github.io>
+- Network JSON: <https://manchidi-mj.github.io/uniconnect.network.json>
+- Manifest: <https://manchidi-mj.github.io/agent-manifest.json>
+- Discovery: <https://manchidi-mj.github.io/.well-known/nsdeploy.json>
+
+The app-only contents of this folder are published from the `main` branch root
+of the public repository. GitHub Pages applies CORS and HSTS; the page uses a
+CSP meta policy because this host does not apply `_headers`. The live page and
+discovery endpoints were verified on 27 December 2026. The static site has no
+MCP server, and the independent peer's allow path has not been exercised.
+
+To publish future changes from the `agentic-web` repository root, run:
+
+```powershell
+git subtree push --prefix=examples/uniconnect_agentified uniconnect-pages main
+```
