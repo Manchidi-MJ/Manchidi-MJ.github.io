@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "uniconnect",
+      "front_man": "uniconnect_guide",
+      "aliases": [
+        "uniconnect",
+        "uniconnect_guide"
+      ],
+      "url": "uniconnect"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

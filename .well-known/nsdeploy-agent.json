@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "uniconnect",
+  "front_man": "uniconnect_guide",
+  "available": false,
+  "reason": "This static site has no MCP server."
+}

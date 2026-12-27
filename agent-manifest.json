@@ -1,0 +1,85 @@
+{
+  "brand": "UniConnect Independent Student Guide",
+  "networks": [
+    {
+      "name": "uniconnect",
+      "front_man": "uniconnect_guide",
+      "hocon": "./uniconnect.network.json",
+      "description": "Find source-linked UL student resources and keep the ones you need in a temporary arrival checklist.",
+      "tags": [
+        "agentified-website",
+        "student-support",
+        "student-arrival"
+      ],
+      "sample_queries": [
+        "What does the official notice say about 2027 registration for first-time entering undergraduates?",
+        "Where can I find UL's public registration information for international students?",
+        "Show me official UL student support and wellbeing resources.",
+        "Add the registration and orientation resources to my arrival plan.",
+        "Ask the independent mobility network for general arrival-checklist topics without sharing my details.",
+        "Can you guarantee my visa eligibility or tell me my exact tuition amount?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://luj704209-coder.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the reviewed independent student-mobility peer may be contacted, with a fixed non-personal request and per-contact consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "uniconnect",
+    "front_man": "uniconnect_guide",
+    "available": false,
+    "reason": "This static site has no MCP server."
+  },
+  "theme": {
+    "primary": "#155c57"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "uniconnect",
+        "front_man": "uniconnect_guide",
+        "aliases": [
+          "uniconnect",
+          "uniconnect_guide"
+        ],
+        "url": "uniconnect"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_student_resources",
+      "get_student_resource_details",
+      "get_arrival_plan",
+      "add_resource_to_plan",
+      "remove_resource_from_plan"
+    ]
+  }
+}
