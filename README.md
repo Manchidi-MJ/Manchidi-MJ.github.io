@@ -35,6 +35,11 @@ run Ollama there and the browser permits the request. Otherwise the visitor can
 select a provider and use their own key. UniConnect does not include, proxy, or
 fund an LLM key.
 
+Gemma 4 E4B was functional in browser tests but slow for multi-step turns
+(about 70–150 seconds observed); one post-decline summary reached the runtime's
+90-second limit. Use a faster provider for a timed demo and keep its key out of
+the recording.
+
 ## Build and test
 
 ```powershell
