@@ -86,7 +86,8 @@ browser before the site is considered public or interoperable.
 The app-only contents of this folder are published from the `main` branch root
 of the public repository. GitHub Pages applies CORS and HSTS; the page uses a
 CSP meta policy because this host does not apply `_headers`. The live page and
-discovery endpoints were verified on 27 December 2026. The static site has no
+discovery endpoints were verified after the accessibility release on
+28 December 2026 (Pages workflow run 52201428601). The static site has no
 MCP server. The independent peer's Allow path fetched its manifest and network
 and reached remote execution, but timed out before a verified answer; no peer
 response is claimed.
