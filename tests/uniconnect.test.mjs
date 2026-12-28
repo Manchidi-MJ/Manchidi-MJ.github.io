@@ -181,6 +181,14 @@ test("static publishing preserves discovery files and applies the CSP fallback",
   assert.ok(noJekyll.trim().length > 0);
 });
 
+test("public report PDF is present and starts with a PDF signature", async () => {
+  const pdf = await readFile(new URL("../UniConnect-Full-Report.pdf", import.meta.url));
+
+  assert.ok(pdf.length > 10000);
+  assert.equal(pdf.subarray(0, 5).toString("ascii"), "%PDF-");
+  assert.match(pdf.toString("latin1"), /%%EOF\s*$/);
+});
+
 test("runtime refuses checklist writes without confirmation and respects a decline", async () => {
   const store = new StudentResourceStore();
   const registry = new ActionRegistry();

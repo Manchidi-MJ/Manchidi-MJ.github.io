@@ -81,6 +81,7 @@ browser before the site is considered public or interoperable.
 - Network JSON: <https://manchidi-mj.github.io/uniconnect.network.json>
 - Manifest: <https://manchidi-mj.github.io/agent-manifest.json>
 - Discovery: <https://manchidi-mj.github.io/.well-known/nsdeploy.json>
+- Full report PDF: <https://manchidi-mj.github.io/UniConnect-Full-Report.pdf>
 
 The app-only contents of this folder are published from the `main` branch root
 of the public repository. GitHub Pages applies CORS and HSTS; the page uses a
