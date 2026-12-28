@@ -181,6 +181,20 @@ test("static publishing preserves discovery files and applies the CSP fallback",
   assert.ok(noJekyll.trim().length > 0);
 });
 
+test("page offers keyboard access and concise screen-reader search updates", async () => {
+  const folder = new URL("../", import.meta.url);
+  const html = await readFile(new URL("index.html", folder), "utf8");
+  const styles = await readFile(new URL("styles.css", folder), "utf8");
+
+  assert.match(html, /class="skip-link" href="#main"/);
+  assert.match(html, /<main id="main" tabindex="-1">/);
+  assert.match(html, /<label for="resource-search">/);
+  assert.match(html, /id="resource-results-status"[^>]*role="status"[^>]*aria-live="polite"/);
+  assert.match(html, /id="resource-grid" class="resource-grid"/);
+  assert.doesNotMatch(html, /id="resource-grid"[^>]*aria-live=/);
+  assert.match(styles, /:focus-visible\s*\{\s*outline:/);
+});
+
 test("public report PDF is present and starts with a PDF signature", async () => {
   const pdf = await readFile(new URL("../UniConnect-Full-Report.pdf", import.meta.url));
 
